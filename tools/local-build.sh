@@ -13,9 +13,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-JAVA="${JAVA:-/home/user/tools/pylibs/jdk4py/java-runtime/bin/java}"
-ECJ_JAR="${ECJ_JAR:-/home/user/tools/ecj.jar}"
-SPIGOT_API_JAR="${SPIGOT_API_JAR:-/home/user/tools/spigot-api-1.20.2-shaded.jar}"
+JAVA="${JAVA:-.toolchain/pylibs/jdk4py/java-runtime/bin/java}"
+ECJ_JAR="${ECJ_JAR:-.toolchain/ecj.jar}"
+SPIGOT_API_JAR="${SPIGOT_API_JAR:-.toolchain/spigot-api.jar}"
 
 BUILD_DIR="build"
 CLASSES="$BUILD_DIR/classes"
@@ -39,8 +39,8 @@ mapfile -t SOURCES < <(find src/main/java -name '*.java')
 echo "== Compile smoke test (separate output, not shipped in the plugin jar) =="
 "$JAVA" -jar "$ECJ_JAR" --release 21 -cp "$CLASSES:$SPIGOT_API_JAR" -d "$TEST_CLASSES" tools/LocalSmokeTest.java
 
-echo "== Run smoke test =="
-"$JAVA" -cp "$TEST_CLASSES:$CLASSES" com.redglitchx.unstable.tools.LocalSmokeTest
+echo "== Run smoke test (API jar on classpath provides Gson) =="
+"$JAVA" -cp "$TEST_CLASSES:$CLASSES:$SPIGOT_API_JAR" com.redglitchx.unstable.tools.LocalSmokeTest
 
 echo "== Package plugin jar =="
 python3 - "$CLASSES" "$JAR" <<'PY'

@@ -9,6 +9,10 @@ import com.redglitchx.unstable.feature.story.StoryModule;
 import com.redglitchx.unstable.feature.vexbot.VexBotModule;
 import com.redglitchx.unstable.gui.MenuManager;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -21,12 +25,15 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class UnstablePlugin extends JavaPlugin {
 
     private final FeatureRegistry featureRegistry = new FeatureRegistry();
+    private VexBotModule vexBotModule;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
 
-        featureRegistry.register(new VexBotModule());
+        vexBotModule = new VexBotModule();
+        loadVexBotKits();
+        featureRegistry.register(vexBotModule);
         featureRegistry.register(new StoryModule());
         featureRegistry.register(new OrbitalModule());
         featureRegistry.register(new GenerationModule());
@@ -53,8 +60,29 @@ public final class UnstablePlugin extends JavaPlugin {
         getLogger().info("UnstableStory port disabled.");
     }
 
+    private void loadVexBotKits() {
+        Path kitsDir = getDataFolder().toPath().resolve("vexbot_kits");
+        try {
+            Files.createDirectories(kitsDir);
+            int loaded = vexBotModule.loadKits(kitsDir);
+            getLogger().info("VexBot: loaded " + loaded + " kit(s) from " + kitsDir);
+            for (String error : vexBotModule.kits().errors()) {
+                getLogger().warning("VexBot kit skipped: " + error);
+            }
+            if (loaded == 0) {
+                getLogger().info("VexBot: drop the pack's vexbot_kits/*.json into " + kitsDir + " to load kits.");
+            }
+        } catch (IOException e) {
+            getLogger().severe("VexBot: failed to load kits: " + e.getMessage());
+        }
+    }
+
     public FeatureRegistry featureRegistry() {
         return featureRegistry;
+    }
+
+    public VexBotModule vexbot() {
+        return vexBotModule;
     }
 
     public String menuTitle() {

@@ -17,6 +17,7 @@ out/
 Thumbs.db
 
 # Local toolchain / scratch (never commit downloaded JDKs, jars, or world backups)
+/.toolchain/
 /tools/.cache/
 /tools/jdk*/
 /tools/*.jar
@@ -26,3 +27,8 @@ hs_err_pid*.log
 # World backups / test worlds (never commit player worlds)
 /world-backups/
 /test-worlds/
+
+# Original modpack archive + extracted contents (ARR — never redistribute/commit)
+/google_drive/
+/modpack-extracted/
+/modpack-original/

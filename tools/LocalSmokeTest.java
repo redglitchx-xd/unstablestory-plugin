@@ -5,6 +5,10 @@ import java.util.List;
 import com.redglitchx.unstable.feature.FeatureModule;
 import com.redglitchx.unstable.feature.FeatureRegistry;
 import com.redglitchx.unstable.feature.FeatureStatus;
+import com.redglitchx.unstable.feature.vexbot.Kit;
+import com.redglitchx.unstable.feature.vexbot.KitItem;
+import com.redglitchx.unstable.feature.vexbot.KitParseException;
+import com.redglitchx.unstable.feature.vexbot.KitParser;
 import com.redglitchx.unstable.gui.MenuLayout;
 
 /**
@@ -23,6 +27,7 @@ public final class LocalSmokeTest {
         featureStatus();
         featureRegistry();
         menuLayout();
+        vexBotKits();
 
         System.out.println();
         System.out.println("Smoke test: " + passed + " passed, " + failed + " failed.");
@@ -70,6 +75,26 @@ public final class LocalSmokeTest {
         check(MenuLayout.innerSlots(1).isEmpty(), "1-row no inner");
         check(MenuLayout.centerSlot(3) == 13, "center slot");
         check(MenuLayout.borderSlots(3).contains(0) && MenuLayout.borderSlots(3).contains(26), "corners");
+    }
+
+    private static void vexBotKits() {
+        String json = "{\"0\":{\"id\":\"minecraft:netherite_sword\",\"count\":1,\"components\":{"
+                + "\"minecraft:enchantments\":{\"minecraft:sharpness\":5},\"minecraft:repair_cost\":7}},"
+                + "\"36\":{\"id\":\"minecraft:iron_boots\",\"count\":1},"
+                + "\"ender\":{\"2\":{\"id\":\"minecraft:totem_of_undying\",\"count\":1}}}";
+        Kit kit = KitParser.parse("smoke", json);
+        check(kit.name().equals("smoke"), "kit name");
+        check(kit.itemCount() == 2, "kit item count");
+        KitItem sword = kit.slots().get(0);
+        check(sword.enchantments().get("minecraft:sharpness") == 5, "kit enchantment");
+        check(sword.repairCost() == 7, "kit repair cost");
+        check(kit.slots().get(36).id().equals("minecraft:iron_boots"), "kit armor slot");
+        check(kit.ender().get(2).id().equals("minecraft:totem_of_undying"), "kit ender");
+        expectThrows(KitParseException.class, () -> KitParser.parse("bad", "{invalid"), "kit invalid json");
+        expectThrows(KitParseException.class,
+                () -> KitParser.parse("bad", "{\"41\":{\"id\":\"minecraft:stone\"}}"), "kit slot out of range");
+        expectThrows(KitParseException.class,
+                () -> KitParser.parse("bad", "{\"0\":{\"id\":\"minecraft:stone\",\"count\":0}}"), "kit zero count");
     }
 
     private static FeatureModule module(String id) {
