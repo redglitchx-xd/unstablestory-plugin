@@ -6,10 +6,10 @@ import com.redglitchx.unstable.feature.FeatureStatus;
 /**
  * Orbital+ feature module.
  *
- * <p>Milestone 1 ships metadata only. Orbital+ is marked All-Rights-Reserved in the pack metadata,
- * so a clean-room implementation must be made from documented behaviour (no bytecode/assets copied).
- * Blocked until the modpack is inspected and the rights position is confirmed. No gameplay behaviour
- * is implemented yet.</p>
+ * <p>Milestone 3 implements a clean-room orbital-strike ability ({@link OrbitalService}) with a
+ * per-caller cooldown, warning, then lightning + damage + knockback, via {@code /orbital} and a GUI.
+ * The original Orbital+ mod is All-Rights-Reserved; this is an original approximation, not a 1:1
+ * copy of its mechanics. Status is PARTIAL.</p>
  */
 public final class OrbitalModule implements FeatureModule {
 
@@ -25,11 +25,11 @@ public final class OrbitalModule implements FeatureModule {
 
     @Override
     public FeatureStatus status() {
-        return FeatureStatus.BLOCKED;
+        return FeatureStatus.PARTIAL;
     }
 
     @Override
     public String summary() {
-        return "Orbital mechanics. Blocked: modpack + ARR permission review pending.";
+        return "Clean-room orbital strike (/orbital): cooldown, warning, lightning + damage. Not 1:1.";
     }
 }

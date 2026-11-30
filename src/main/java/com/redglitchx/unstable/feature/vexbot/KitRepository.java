@@ -54,6 +54,12 @@ public final class KitRepository {
         kits.put(kit.name(), kit);
     }
 
+    /** Clear all loaded kits and recorded errors (used before a reload). */
+    public void clear() {
+        kits.clear();
+        errors.clear();
+    }
+
     public Optional<Kit> byName(String name) {
         return Optional.ofNullable(kits.get(name));
     }

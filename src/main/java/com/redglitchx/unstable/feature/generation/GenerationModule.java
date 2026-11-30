@@ -4,11 +4,12 @@ import com.redglitchx.unstable.feature.FeatureModule;
 import com.redglitchx.unstable.feature.FeatureStatus;
 
 /**
- * Unstable Generation feature module.
+ * Unstable Generation feature module (CC0 in the original pack).
  *
- * <p>Milestone 1 ships metadata only. Generation must only ever run against disposable test worlds
- * with mandatory backups, never against a live player world. Blocked until the modpack is inspected
- * and a safe test-world design is in place. No gameplay behaviour is implemented yet.</p>
+ * <p>Milestone 3 implements safe, test-world-only generation tweaks ({@link GenerationService}):
+ * disposable test worlds, villager/golem and vault removal on chunk load, and ender-chest wipe on
+ * join. It never modifies a live player world. Full vanilla world-gen parity (farlands terrain,
+ * debris, portals) is not replicated. Status is PARTIAL.</p>
  */
 public final class GenerationModule implements FeatureModule {
 
@@ -24,11 +25,11 @@ public final class GenerationModule implements FeatureModule {
 
     @Override
     public FeatureStatus status() {
-        return FeatureStatus.BLOCKED;
+        return FeatureStatus.PARTIAL;
     }
 
     @Override
     public String summary() {
-        return "World generation. Blocked: needs modpack + safe disposable test-world design.";
+        return "Test-world-only tweaks (/unstablegeneration): villages/vaults removal, ender-chest wipe. Never live worlds.";
     }
 }

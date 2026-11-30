@@ -6,9 +6,11 @@ import com.redglitchx.unstable.feature.FeatureStatus;
 /**
  * UnstableStory progression feature module.
  *
- * <p>Milestone 1 ships metadata only. Story progression is blocked until the original modpack
- * archive is provided and its progression data/quests are inspected. No gameplay behaviour is
- * implemented yet.</p>
+ * <p>Milestone 3 implements a clean-room text story ({@link StoryData}) driven by {@code /flstory}
+ * and a GUI, with combat waves spawned via VexBot bots and original story builds
+ * ({@link StoryStructures}) placed non-destructively. The original mod is All-Rights-Reserved;
+ * its exact narrative text and builds are NOT copied. Status is PARTIAL: the arc and builds are
+ * original clean-room designs, not a 1:1 reproduction.</p>
  */
 public final class StoryModule implements FeatureModule {
 
@@ -24,11 +26,11 @@ public final class StoryModule implements FeatureModule {
 
     @Override
     public FeatureStatus status() {
-        return FeatureStatus.BLOCKED;
+        return FeatureStatus.PARTIAL;
     }
 
     @Override
     public String summary() {
-        return "Story progression. Blocked: original modpack archive not yet provided.";
+        return "Clean-room text story + waves + builds (/flstory). Original arc/structures; ARR assets not copied.";
     }
 }

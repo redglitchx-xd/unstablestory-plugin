@@ -3,21 +3,41 @@ version: '0.1.0'
 main: com.redglitchx.unstable.UnstablePlugin
 api-version: '1.21'
 author: redglitchx-xd
-description: Staged, clean-room Spigot reimplementation of UnstableStory / Orbital+ / VexBot / Unstable Generation.
+description: Unified Spigot port of VexBot, UnstableStory, Orbital+ and Unstable Generation (clean-room where ARR).
 website: https://github.com/redglitchx-xd/unstablestory-plugin
 
 commands:
   unstable:
     description: Open the UnstableStory port menu and status.
-    usage: /unstable [status|help|reload]
+    usage: /unstable [status|help|reload|vexbot ...]
     aliases: [us, unstablestory]
     permission: unstable.use
     permission-message: You do not have permission to use UnstableStory.
+  vexbot:
+    description: VexBot combat bots, kits and settings.
+    usage: /vexbot <spawn|give|kits|list|clear|remove|settings|difficulty|reload|help>
+    permission: unstable.use
+    permission-message: You do not have permission to use VexBot.
+  flstory:
+    description: UnstableStory text-story progression.
+    usage: /flstory <start|next|skip|status|stop|help>
+    permission: unstable.use
+    permission-message: You do not have permission to use the story.
+  orbital:
+    description: Orbital+ orbital-strike ability.
+    usage: /orbital <strike|status|help>
+    permission: unstable.use
+    permission-message: You do not have permission to use Orbital+.
+  unstablegeneration:
+    description: Unstable Generation test-world controls.
+    usage: /unstablegeneration <testworld|config|reload|status|help>
+    permission: unstable.use
+    permission-message: You do not have permission to use Unstable Generation.
 
 permissions:
   unstable.use:
-    description: Allows opening the UnstableStory menu.
+    description: Allows opening the menu and using player-facing features.
     default: true
   unstable.admin:
-    description: Allows reloading configuration and admin actions.
+    description: Allows spawning bots, giving kits, reloading config and admin actions.
     default: op

@@ -41,7 +41,7 @@ public final class UnstableCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage("The menu is player-only. Use /unstable status from the console.");
                 return true;
             }
-            new MainMenu(plugin.featureRegistry(), plugin.menuTitle(), plugin.menuRows()).open(player);
+            new MainMenu(plugin, plugin.menuTitle(), plugin.menuRows()).open(player);
             return true;
         }
 

@@ -5,10 +5,14 @@ import java.util.List;
 import com.redglitchx.unstable.feature.FeatureModule;
 import com.redglitchx.unstable.feature.FeatureRegistry;
 import com.redglitchx.unstable.feature.FeatureStatus;
+import com.redglitchx.unstable.feature.generation.GenerationConfig;
+import com.redglitchx.unstable.feature.story.StoryData;
+import com.redglitchx.unstable.feature.story.StoryEngine;
 import com.redglitchx.unstable.feature.vexbot.Kit;
 import com.redglitchx.unstable.feature.vexbot.KitItem;
 import com.redglitchx.unstable.feature.vexbot.KitParseException;
 import com.redglitchx.unstable.feature.vexbot.KitParser;
+import com.redglitchx.unstable.feature.vexbot.VexBotSettings;
 import com.redglitchx.unstable.gui.MenuLayout;
 
 /**
@@ -28,6 +32,9 @@ public final class LocalSmokeTest {
         featureRegistry();
         menuLayout();
         vexBotKits();
+        storyEngine();
+        vexBotSettings();
+        generationConfig();
 
         System.out.println();
         System.out.println("Smoke test: " + passed + " passed, " + failed + " failed.");
@@ -95,6 +102,76 @@ public final class LocalSmokeTest {
                 () -> KitParser.parse("bad", "{\"41\":{\"id\":\"minecraft:stone\"}}"), "kit slot out of range");
         expectThrows(KitParseException.class,
                 () -> KitParser.parse("bad", "{\"0\":{\"id\":\"minecraft:stone\",\"count\":0}}"), "kit zero count");
+    }
+
+    private static void storyEngine() {
+        StoryEngine engine = StoryData.newEngine();
+        check(engine.stageCount() == 6, "story has 6 stages");
+        check(!engine.hasStarted("p1"), "story not started");
+        check(engine.currentIndex("p1") == -1, "story index -1 before start");
+        check(engine.current("p1").isEmpty(), "story no current before start");
+        engine.start("p1");
+        check(engine.isActive("p1"), "story active after start");
+        check(engine.currentIndex("p1") == 0, "story index 0 after start");
+        check(engine.current("p1").isPresent(), "story current present");
+        check(engine.current("p1").get().id().equals("awakening"), "story first stage id");
+        check(engine.advance("p1"), "story advance returns true mid-arc");
+        check(engine.currentIndex("p1") == 1, "story index 1 after advance");
+        for (int i = 0; i < 10; i++) {
+            engine.advance("p1");
+        }
+        check(engine.isComplete("p1"), "story complete after advancing past end");
+        check(!engine.isActive("p1"), "story not active when complete");
+        check(engine.current("p1").isEmpty(), "story no current when complete");
+        engine.reset("p1");
+        check(!engine.hasStarted("p1"), "story reset clears progress");
+        check(!engine.advance("p2"), "story advance false when not started");
+        // independent per-player progress
+        engine.start("a");
+        engine.start("b");
+        engine.advance("a");
+        check(engine.currentIndex("a") == 1 && engine.currentIndex("b") == 0, "story per-player isolation");
+    }
+
+    private static void vexBotSettings() {
+        VexBotSettings def = VexBotSettings.defaults();
+        check(def.difficulty().equals("PERFECT"), "settings default difficulty");
+        check(def.attackRange() == 3.0, "settings default attackRange");
+        check(def.targetPlayers(), "settings default targetPlayers");
+        check(!def.targetBots(), "settings default targetBots false");
+        String json = "{\"global\":{\"difficulty\":\"HARD\",\"attackRange\":4.5,"
+                + "\"targetPlayers\":false,\"targetBots\":true,\"revengeMode\":false,"
+                + "\"playStyleChances\":{\"AGGRESSIVE\":50,\"BALANCED\":50},"
+                + "\"techniques\":{\"stunSlam\":\"OPTIMAL\"},\"difficultyParams\":{\"missChance\":10}}}";
+        VexBotSettings s = VexBotSettings.fromJson(json);
+        check(s.difficulty().equals("HARD"), "settings parsed difficulty");
+        check(s.attackRange() == 4.5, "settings parsed attackRange");
+        check(!s.targetPlayers(), "settings parsed targetPlayers false");
+        check(s.targetBots(), "settings parsed targetBots true");
+        check(!s.revengeMode(), "settings parsed revengeMode false");
+        check(s.playStyleChances().get("AGGRESSIVE") == 50, "settings playStyleChances");
+        check(s.techniques().containsKey("stunSlam"), "settings techniques kept");
+        check(s.difficultyParams().containsKey("missChance"), "settings difficultyParams kept");
+        // bare object (no global wrapper) also accepted
+        VexBotSettings bare = VexBotSettings.fromJson("{\"difficulty\":\"EASY\"}");
+        check(bare.difficulty().equals("EASY"), "settings bare object accepted");
+        s.setDifficulty("NORMAL");
+        check(s.difficulty().equals("NORMAL"), "settings setter difficulty");
+        expectThrows(IllegalArgumentException.class, () -> VexBotSettings.fromJson("[]"), "settings non-object rejected");
+    }
+
+    private static void generationConfig() {
+        GenerationConfig def = GenerationConfig.defaults();
+        check(def.enderchestWipe(), "gen default enderchestWipe true");
+        check(!def.removeVillages(), "gen default removeVillages false");
+        String json = "{\"enderchestWipe\":false,\"removeVillages\":true,\"removeVaults\":true,"
+                + "\"mobsSpawnFarlands\":true}";
+        GenerationConfig c = GenerationConfig.fromJson(json);
+        check(!c.enderchestWipe(), "gen parsed enderchestWipe false");
+        check(c.removeVillages(), "gen parsed removeVillages true");
+        check(c.removeVaults(), "gen parsed removeVaults true");
+        check(c.mobsSpawnFarlands(), "gen parsed mobsSpawnFarlands true");
+        check(!c.ancientDebris(), "gen missing field keeps default");
     }
 
     private static FeatureModule module(String id) {

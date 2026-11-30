@@ -9,9 +9,10 @@ import com.redglitchx.unstable.feature.FeatureStatus;
 /**
  * VexBot feature module.
  *
- * <p>Milestone 2 implements kit/data handling: parsing, validating, loading, listing and applying
- * the pack's kit JSON format. Bot spawning, combat AI, techniques and voice lines are NOT implemented
- * yet, so the module is {@link FeatureStatus#PARTIAL}. VexBot is MIT-licensed in the original pack.</p>
+ * <p>Milestone 2 implements kit/data handling (parse/validate/load/list/apply the pack's kit JSON).
+ * Milestone 3 adds basic combat-bot spawning ({@link BotManager}) and settings. Advanced PvP
+ * techniques, player-skin NPCs and voice lines are NOT replicated, so the module stays
+ * {@link FeatureStatus#PARTIAL}. VexBot is MIT-licensed in the original pack.</p>
  */
 public final class VexBotModule implements FeatureModule {
 
@@ -20,6 +21,7 @@ public final class VexBotModule implements FeatureModule {
 
     /** Load kits from a directory of {@code *.json} files. Returns the number loaded. */
     public int loadKits(Path dir) throws IOException {
+        kits.clear();
         loadedCount = kits.loadDirectory(dir);
         return loadedCount;
     }
@@ -49,7 +51,6 @@ public final class VexBotModule implements FeatureModule {
 
     @Override
     public String summary() {
-        return "Kit/data handling implemented (" + loadedCount + " kits loaded). "
-                + "Bot spawning/combat AI not yet implemented.";
+        return "Kits (" + loadedCount + " loaded) + basic combat bots (/vexbot). Advanced techniques not replicated.";
     }
 }

@@ -47,4 +47,17 @@ class KitRepositoryTest {
         assertTrue(repo.byName("gamma").isPresent());
         assertEquals(1, repo.size());
     }
+
+    @Test
+    void clearRemovesKitsAndErrors() throws IOException {
+        Files.writeString(dir.resolve("alpha.json"), "{\"0\":{\"id\":\"minecraft:stone\",\"count\":1}}");
+        Files.writeString(dir.resolve("bad.json"), "{invalid");
+        KitRepository repo = new KitRepository();
+        repo.loadDirectory(dir);
+        assertEquals(1, repo.size());
+        assertEquals(1, repo.errors().size());
+        repo.clear();
+        assertTrue(repo.isEmpty());
+        assertTrue(repo.errors().isEmpty());
+    }
 }
