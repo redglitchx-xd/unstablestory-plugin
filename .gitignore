@@ -1,0 +1,28 @@
+# Build output
+target/
+build/
+out/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local toolchain / scratch (never commit downloaded JDKs, jars, or world backups)
+/tools/.cache/
+/tools/jdk*/
+/tools/*.jar
+*.log
+hs_err_pid*.log
+
+# World backups / test worlds (never commit player worlds)
+/world-backups/
+/test-worlds/

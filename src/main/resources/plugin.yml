@@ -1,0 +1,23 @@
+name: UnstableStory
+version: '0.1.0'
+main: com.redglitchx.unstable.UnstablePlugin
+api-version: '1.21'
+author: redglitchx-xd
+description: Staged, clean-room Spigot reimplementation of UnstableStory / Orbital+ / VexBot / Unstable Generation.
+website: https://github.com/redglitchx-xd/unstablestory-plugin
+
+commands:
+  unstable:
+    description: Open the UnstableStory port menu and status.
+    usage: /unstable [status|help|reload]
+    aliases: [us, unstablestory]
+    permission: unstable.use
+    permission-message: You do not have permission to use UnstableStory.
+
+permissions:
+  unstable.use:
+    description: Allows opening the UnstableStory menu.
+    default: true
+  unstable.admin:
+    description: Allows reloading configuration and admin actions.
+    default: op

@@ -1,0 +1,31 @@
+# UnstableStory Port - configuration
+# This file is part of milestone 1 (skeleton). Feature toggles exist so that future
+# milestones can be enabled incrementally. No gameplay feature is implemented yet.
+
+# GUI uses vanilla inventory menus and vanilla item icons only (no resource pack required).
+gui:
+  title: "UnstableStory Port"
+  rows: 3
+
+# Feature toggles. These do NOT enable gameplay yet; the modules are not implemented.
+# They are reserved so later milestones can be switched on without config migrations.
+features:
+  vexbot:
+    enabled: false
+  story:
+    enabled: false
+  orbital:
+    enabled: false
+  generation:
+    enabled: false
+
+# Simple Voice Chat is OPTIONAL. If present, prefer the official Simple Voice Chat Spigot
+# plugin (players still need the client mod). This plugin does not implement voice transport.
+voice-chat:
+  integrate-if-present: true
+
+# Unstable Generation will only ever run against disposable test worlds. Never enable
+# generation against a live player world. Backups are mandatory before any generation test.
+generation:
+  allow-on-live-worlds: false
+  test-world-prefix: "unstable_test_"
